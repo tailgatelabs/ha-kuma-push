@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Crea un monitor de tipo **Push** en Uptime Kuma y pega su URL de push. En Uptime Kuma, configura el intervalo de latido del monitor con un valor igual o superior al intervalo de envío de abajo.",
+        "data": {
+          "push_url": "URL de push",
+          "interval": "Intervalo de envío"
+        },
+        "data_description": {
+          "push_url": "Por ejemplo, {example_url}. Se ignora cualquier cadena de consulta.",
+          "interval": "Segundos entre envíos."
+        },
+        "sections": {
+          "cloudflare_access": {
+            "name": "Cloudflare Access",
+            "description": "Solo es necesario si Uptime Kuma está detrás de Cloudflare Access. Crea un token de servicio y añádelo a una política **Service Auth** de la aplicación de Access. En caso contrario, déjalo vacío.",
+            "data": {
+              "access_client_id": "ID de cliente",
+              "access_client_secret": "Secreto de cliente"
+            },
+            "data_description": {
+              "access_client_id": "ID de cliente del token de servicio, que termina en `.access`.",
+              "access_client_secret": "Secreto de cliente del token de servicio."
+            }
+          }
+        }
+      },
+      "reauth_confirm": {
+        "title": "Cloudflare Access ha denegado el envío",
+        "description": "Se han denegado los envíos a {host}. Introduce un token de servicio de Cloudflare Access autorizado por una política **Service Auth**, o deja ambos campos vacíos para enviar sin token.",
+        "data": {
+          "access_client_id": "ID de cliente",
+          "access_client_secret": "Secreto de cliente"
+        },
+        "data_description": {
+          "access_client_id": "ID de cliente del token de servicio, que termina en `.access`.",
+          "access_client_secret": "Secreto de cliente del token de servicio."
+        }
+      },
+      "reconfigure": {
+        "title": "Cloudflare Access",
+        "description": "Cambia el token de servicio de Cloudflare Access que se usa para {host}. Deja ambos campos vacíos para enviar sin token.",
+        "data": {
+          "access_client_id": "ID de cliente",
+          "access_client_secret": "Secreto de cliente"
+        },
+        "data_description": {
+          "access_client_id": "ID de cliente del token de servicio, que termina en `.access`.",
+          "access_client_secret": "Secreto de cliente del token de servicio."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "No es una URL de push de Uptime Kuma válida (se esperaba …/api/push/TOKEN).",
+      "cannot_connect": "No se ha podido conectar a Uptime Kuma.",
+      "rejected": "Uptime Kuma ha rechazado el envío. Comprueba el token y que el monitor esté activo.",
+      "invalid_auth": "Se ha denegado el acceso. Comprueba el token de servicio de Cloudflare Access y que una política Service Auth lo incluya.",
+      "incomplete_access": "Introduce tanto el ID de cliente como el secreto de cliente, o ninguno de los dos."
+    },
+    "abort": {
+      "already_configured": "Esta URL de push ya está configurada.",
+      "reauth_successful": "Credenciales actualizadas.",
+      "reconfigure_successful": "Credenciales actualizadas."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "interval": "Intervalo de envío"
+        },
+        "data_description": {
+          "interval": "Segundos entre envíos."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "status": {
+        "name": "Estado del envío"
+      }
+    },
+    "sensor": {
+      "next_push": {
+        "name": "Próximo envío"
+      },
+      "last_success": {
+        "name": "Último envío correcto"
+      }
+    }
+  }
+}
