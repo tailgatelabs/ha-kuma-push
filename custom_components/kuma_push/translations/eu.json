@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Sortu **Push** motako monitore bat Uptime Kuma-n eta itsatsi haren push URLa. Uptime Kuma-n, ezarri monitorearen taupada-tartea beheko bidalketa-tartearen berdina edo handiagoa.",
+        "data": {
+          "push_url": "Push URLa",
+          "interval": "Bidalketa-tartea"
+        },
+        "data_description": {
+          "push_url": "Adibidez, {example_url}. Kontsulta-katerik badago, ez da kontuan hartzen.",
+          "interval": "Bidalketen arteko segundoak."
+        },
+        "sections": {
+          "cloudflare_access": {
+            "name": "Cloudflare Access",
+            "description": "Uptime Kuma Cloudflare Access-en atzean badago bakarrik behar da. Sortu zerbitzu-token bat eta gehitu Access aplikazioko **Service Auth** politika bati. Bestela, utzi hutsik.",
+            "data": {
+              "access_client_id": "Bezeroaren IDa",
+              "access_client_secret": "Bezero-sekretua"
+            },
+            "data_description": {
+              "access_client_id": "Zerbitzu-tokenaren bezeroaren IDa, `.access` amaiera duena.",
+              "access_client_secret": "Zerbitzu-tokenaren bezero-sekretua."
+            }
+          }
+        }
+      },
+      "reauth_confirm": {
+        "title": "Cloudflare Access-ek bidalketa ukatu du",
+        "description": "{host} ostalarira egindako bidalketak ukatu dira. Sartu **Service Auth** politika batek baimentzen duen Cloudflare Access zerbitzu-token bat, edo utzi bi eremuak hutsik tokenik gabe bidaltzeko.",
+        "data": {
+          "access_client_id": "Bezeroaren IDa",
+          "access_client_secret": "Bezero-sekretua"
+        },
+        "data_description": {
+          "access_client_id": "Zerbitzu-tokenaren bezeroaren IDa, `.access` amaiera duena.",
+          "access_client_secret": "Zerbitzu-tokenaren bezero-sekretua."
+        }
+      },
+      "reconfigure": {
+        "title": "Cloudflare Access",
+        "description": "Aldatu {host} ostalarirako erabiltzen den Cloudflare Access zerbitzu-tokena. Utzi bi eremuak hutsik tokenik gabe bidaltzeko.",
+        "data": {
+          "access_client_id": "Bezeroaren IDa",
+          "access_client_secret": "Bezero-sekretua"
+        },
+        "data_description": {
+          "access_client_id": "Zerbitzu-tokenaren bezeroaren IDa, `.access` amaiera duena.",
+          "access_client_secret": "Zerbitzu-tokenaren bezero-sekretua."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Ez da Uptime Kuma-ren baliozko push URL bat (…/api/push/TOKEN espero zen).",
+      "cannot_connect": "Ezin izan da Uptime Kuma-ra konektatu.",
+      "rejected": "Uptime Kuma-k bidalketa baztertu du. Egiaztatu tokena eta ziurtatu monitorea aktibo dagoela.",
+      "invalid_auth": "Sarbidea ukatu da. Egiaztatu Cloudflare Access zerbitzu-tokena eta Service Auth politika batek barne hartzen duela.",
+      "incomplete_access": "Sartu bezeroaren IDa eta sekretua, edo utzi biak hutsik."
+    },
+    "abort": {
+      "already_configured": "Push URL hau dagoeneko konfiguratuta dago.",
+      "reauth_successful": "Kredentzialak eguneratu dira.",
+      "reconfigure_successful": "Kredentzialak eguneratu dira."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "interval": "Bidalketa-tartea"
+        },
+        "data_description": {
+          "interval": "Bidalketen arteko segundoak."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "status": {
+        "name": "Bidalketaren egoera"
+      }
+    },
+    "sensor": {
+      "next_push": {
+        "name": "Hurrengo bidalketa"
+      },
+      "last_success": {
+        "name": "Azken bidalketa arrakastatsua"
+      }
+    }
+  }
+}
